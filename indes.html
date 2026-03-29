@@ -1,0 +1,292 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  User, 
+  Briefcase, 
+  GraduationCap, 
+  Award, 
+  Mail, 
+  Linkedin, 
+  FileText, 
+  ChevronRight,
+  ExternalLink,
+  Scale,
+  BookOpen,
+  Gavel,
+  Loader2
+} from 'lucide-react';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('home');
+  const [scrolled, setScrolled] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
+
+  // Menggunakan foto yang diunggah oleh user
+  const profileImageUrl = "uploaded:Foto full body.jpeg-01f591c3-bb33-4d3a-9211-220d656a0c37";
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const profile = {
+    name: "Benedicta Chrestella Haryono",
+    title: "Graduate of Law | Padjadjaran University",
+    email: "norris.stella09@gmail.com",
+    linkedinName: "benedicta stella",
+    linkedinUrl: "linkedin.com/in/benedictachrestella",
+    about: "Lulusan Hukum dari Universitas Padjadjaran (IPK 3.68) yang termotivasi, fleksibel, dan bertanggung jawab. Spesialisasi dalam hukum perdata dengan pengalaman kuat dalam riset hukum, penyusunan draf, dan peninjauan regulasi. Memiliki kemampuan terbukti dalam memberikan opini hukum, melakukan penilaian risiko, dan mendukung kepatuhan hukum organisasi.",
+    skills: ["Legal Research", "Legal Drafting", "Regulatory Review", "Problem Solving", "Corporate Legal Practice", "Civil Law"]
+  };
+
+  const experiences = [
+    {
+      title: "Internship",
+      company: "Kantor Notaris-PPAT Rony Haryono",
+      location: "Cilacap, Indonesia",
+      period: "Desember 2022 - Januari 2023",
+      description: [
+        "Membantu proses administrasi dan pengarsipan dokumen hukum seperti akta, sertifikat, dan surat kuasa.",
+        "Mengetik dan menyusun minuta akta sesuai dengan format yang berlaku.",
+        "Mengelola dan memverifikasi kelengkapan berkas klien sebelum proses penandatanganan akta.",
+        "Membantu notaris dalam proses legalisasi dan konsultasi hukum."
+      ]
+    }
+  ];
+
+  const education = [
+    {
+      school: "Universitas Padjadjaran",
+      degree: "Sarjana Hukum (S.H.)",
+      major: "Hukum Perdata",
+      gpa: "3.68 / 4.00",
+      period: "2020 - 2024"
+    }
+  ];
+
+  const achievements = [
+    {
+      title: "Juara 1 Umum (Overall Champion)",
+      event: "National Moot Court Competition Hotma Sitompoel Trophy",
+      year: "2023",
+      detail: "Berperan sebagai delegasi Universitas Padjadjaran."
+    },
+    {
+      title: "Majelis Hakim Terbaik",
+      event: "Babak Penyisihan & Final - National Moot Court Competition",
+      year: "2023",
+      detail: "Penghargaan individu atas kemampuan memimpin persidangan semu nasional."
+    }
+  ];
+
+  const NavItem = ({ id, label, icon: Icon }) => (
+    <button
+      onClick={() => setActiveTab(id)}
+      className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 ${
+        activeTab === id 
+        ? 'bg-slate-900 text-white shadow-lg' 
+        : 'text-slate-600 hover:bg-slate-100'
+      }`}
+    >
+      <Icon size={18} />
+      <span className="font-medium">{label}</span>
+    </button>
+  );
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-slate-200">
+      {/* Bar Navigasi */}
+      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+        scrolled ? 'bg-white/80 backdrop-blur-md shadow-sm py-3' : 'bg-transparent py-6'
+      }`}>
+        <div className="max-w-5xl mx-auto px-6 flex justify-between items-center">
+          <div className="font-bold text-xl tracking-tight text-slate-900">BCH.</div>
+          <div className="hidden md:flex gap-2">
+            <NavItem id="home" label="Beranda" icon={User} />
+            <NavItem id="experience" label="Pengalaman" icon={Briefcase} />
+            <NavItem id="achievements" label="Prestasi" icon={Award} />
+            <NavItem id="contact" label="Kontak" icon={Mail} />
+          </div>
+        </div>
+      </nav>
+
+      {/* Bagian Hero */}
+      <section className="pt-32 pb-20 px-6">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-12 items-center">
+            <div className="md:col-span-2 space-y-6">
+              <div className="inline-block px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-sm font-semibold tracking-wide uppercase">
+                Lulusan Hukum
+              </div>
+              <h1 className="text-5xl md:text-6xl font-bold leading-tight">
+                {profile.name}
+              </h1>
+              <p className="text-xl text-slate-600 max-w-2xl leading-relaxed">
+                {profile.about}
+              </p>
+              <div className="flex flex-wrap gap-3 pt-4">
+                {profile.skills.map(skill => (
+                  <span key={skill} className="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700 shadow-sm">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+            
+            {/* Bagian Foto Profil */}
+            <div className="flex justify-center">
+              <div className="relative group">
+                {/* Kartu Latar Belakang Dekoratif */}
+                <div className="w-64 h-80 bg-slate-200 rounded-2xl rotate-3 absolute -z-10 border border-slate-300 transition-transform group-hover:rotate-6 duration-500"></div>
+                
+                {/* Kontainer Gambar Utama */}
+                <div className="w-64 h-80 bg-slate-900 rounded-2xl flex items-center justify-center text-white overflow-hidden shadow-2xl relative">
+                   {!imageLoaded && (
+                     <div className="absolute inset-0 flex items-center justify-center bg-slate-800">
+                       <Loader2 className="animate-spin text-slate-400" size={32} />
+                     </div>
+                   )}
+                   <img 
+                    src={profileImageUrl} 
+                    alt={profile.name}
+                    className={`w-full h-full object-cover transition-opacity duration-1000 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+                    onLoad={() => setImageLoaded(true)}
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = "https://ui-avatars.com/api/?name=Benedicta+Chrestella&background=0f172a&color=fff&size=512";
+                    }}
+                   />
+                </div>
+                {/* Bagian kotak info BC di sini telah dihapus */}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Bagian Pengalaman & Pendidikan */}
+      <section className={`py-20 px-6 transition-opacity duration-500 ${activeTab === 'experience' || activeTab === 'home' ? 'opacity-100' : 'opacity-0 hidden'}`}>
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold mb-12 flex items-center gap-3">
+            <Briefcase className="text-slate-900" />
+            Pengalaman & Pendidikan
+          </h2>
+          
+          <div className="grid md:grid-cols-2 gap-12">
+            <div className="space-y-8">
+              <h3 className="text-xl font-bold text-slate-500 uppercase tracking-widest text-sm">Profesional</h3>
+              {experiences.map((exp, idx) => (
+                <div key={idx} className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow">
+                  <div className="flex justify-between items-start mb-4">
+                    <div>
+                      <h4 className="text-xl font-bold">{exp.title}</h4>
+                      <p className="text-blue-600 font-medium">{exp.company}</p>
+                    </div>
+                    <span className="text-sm text-slate-400 font-medium">{exp.period}</span>
+                  </div>
+                  <ul className="space-y-3">
+                    {exp.description.map((item, i) => (
+                      <li key={i} className="flex gap-3 text-slate-600 leading-relaxed text-sm">
+                        <ChevronRight size={18} className="text-blue-500 shrink-0 mt-1" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <div className="space-y-8">
+              <h3 className="text-xl font-bold text-slate-500 uppercase tracking-widest text-sm">Akademik</h3>
+              {education.map((edu, idx) => (
+                <div key={idx} className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center text-slate-900">
+                      <GraduationCap />
+                    </div>
+                    <div>
+                      <h4 className="text-xl font-bold">{edu.school}</h4>
+                      <p className="text-slate-500">{edu.degree} - {edu.major}</p>
+                    </div>
+                  </div>
+                  <div className="flex justify-between items-center p-4 bg-slate-50 rounded-xl">
+                    <span className="text-sm font-medium text-slate-600">IPK Kumulatif</span>
+                    <span className="text-lg font-bold text-slate-900">{edu.gpa}</span>
+                  </div>
+                </div>
+              ))}
+              
+              <div className="bg-slate-900 text-white p-8 rounded-2xl flex items-center gap-6">
+                <Scale size={48} className="opacity-50" />
+                <div>
+                  <p className="text-slate-400 text-sm">Fokus Studi</p>
+                  <p className="text-lg font-semibold">Hukum Perdata & Penulisan Hukum Profesional</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Bagian Prestasi */}
+      <section className={`py-20 px-6 bg-slate-900 text-white transition-opacity duration-500 ${activeTab === 'achievements' || activeTab === 'home' ? 'opacity-100' : 'opacity-0 hidden'}`}>
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold mb-12 flex items-center gap-3">
+            <Award className="text-blue-400" />
+            Prestasi & Penghargaan
+          </h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            {achievements.map((ach, idx) => (
+              <div key={idx} className="group p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all">
+                <div className="mb-4 inline-block p-3 bg-blue-500/20 text-blue-400 rounded-xl">
+                  <Gavel size={24} />
+                </div>
+                <h4 className="text-xl font-bold mb-2 group-hover:text-blue-400 transition-colors">{ach.title}</h4>
+                <p className="text-slate-400 mb-4">{ach.event}</p>
+                <div className="flex justify-between items-center text-sm">
+                  <span className="px-3 py-1 bg-white/10 rounded-full">{ach.year}</span>
+                  <span className="text-slate-500 italic text-xs">{ach.detail}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer / Kontak */}
+      <footer className={`py-20 px-6 bg-white border-t border-slate-100 transition-opacity duration-500 ${activeTab === 'contact' || activeTab === 'home' ? 'opacity-100 block' : 'hidden'}`}>
+        <div className="max-w-5xl mx-auto text-center space-y-8">
+          <h2 className="text-3xl font-bold">Mari Terhubung</h2>
+          <p className="text-slate-500 max-w-md mx-auto">
+            Terbuka untuk kesempatan karir di bidang hukum korporasi, riset kebijakan, dan praktik hukum perdata.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <a 
+              href={`mailto:${profile.email}`}
+              className="flex items-center gap-2 px-6 py-3 bg-slate-900 text-white rounded-xl font-medium hover:bg-slate-800 transition-colors shadow-lg shadow-slate-200"
+            >
+              <Mail size={18} />
+              {profile.email}
+            </a>
+            <a 
+              href={`https://${profile.linkedinUrl}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-6 py-3 border border-slate-200 rounded-xl font-medium hover:bg-slate-50 transition-colors"
+            >
+              <Linkedin size={18} className="text-blue-600" />
+              {profile.linkedinName}
+            </a>
+          </div>
+          <div className="pt-12 border-t border-slate-100 text-slate-400 text-sm">
+            © 2024 Benedicta Chrestella Haryono. Portofolio Profesional.
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
